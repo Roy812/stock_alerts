@@ -21,7 +21,7 @@ jobs:
             - name: Install dependencies
               run: |
                 python -m pip install --upgrade pip
-                python -m pip install requests websocket-client finnhub-python certifi supabase
+                python -m pip install requests websocket-client finnhub-python certifi supabase psycopg2-binary
 
             - name: Run stock alert script
               env:
