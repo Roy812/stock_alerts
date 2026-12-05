@@ -2,8 +2,8 @@ name: Stock Earnings
 
 on:
     workflow_dispatch:
-    # schedule:
-        # - cron: '30 16 1,28-31 * *' # First day and possible last days; actual last-day check is below
+    schedule:
+        - cron: '30 16 1,28-31 * *' # First day and possible last days; actual last-day check is below
 
 jobs:
     run-stock-earnings:

@@ -66,4 +66,5 @@ def premarket_ntfy() -> None:
 
 
 if __name__ == "__main__":
+    # if os.environ.get("PRE_MARKET_MODE") == "ON":
     premarket_ntfy()

@@ -1,6 +1,5 @@
 import os
 from supabase import create_client, Client
-import psycopg2
 from datetime import datetime, date
 from typing import Sequence, TypedDict
 
@@ -10,59 +9,6 @@ class Stock(TypedDict):
     company_name: str
     category: str
     price: float
-
-def create_supabase_db():
-# if main := __name__ == "__main__":
-    # Connecting to PostgreSQL database
-    try:
-        connection_string = os.environ.get("sb_connection_string_shared")
-        print("Connection string:", connection_string)
-        conn = psycopg2.connect(connection_string)
-        print("Connected to the database successfully!")
-
-        cursor = conn.cursor()
-        print("Cursor created successfully!")
-
-        cursor.execute("CREATE TABLE IF NOT EXISTS stock (" \
-                            "ticker TEXT PRIMARY KEY, " \
-                            "company_name TEXT NOT NULL, " \
-                            "price NUMERIC(10, 2), " \
-                            "category TEXT, " \
-                            "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " \
-                            "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP" \
-                        ");"
-                        )
-
-        cursor.execute("CREATE TABLE IF NOT EXISTS stock_price_history (" \
-                                    "stock_price_history_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, " \
-                                    "ticker TEXT NOT NULL REFERENCES stock(ticker), " \
-                                    "price NUMERIC(10, 2), " 
-                                    "volume INT, " \
-                                    "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " \
-                                    "price_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP" \
-                                ");"
-                                )
-
-        cursor.execute("CREATE TABLE IF NOT EXISTS stock_earnings (" \
-                                            "stock_earnings_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, " \
-                                            "ticker TEXT NOT NULL REFERENCES stock(ticker), " \
-                                            "date TEXT, " 
-                                            "revenue_estimated BIGINT, " \
-                                            "revenue_actual BIGINT, " \
-                                            "eps_estimated NUMERIC(10, 2), " \
-                                            "eps_actual NUMERIC(10, 2), " \
-                                            "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP " \
-                                        ");"
-                                        )
-
-        conn.commit()
-        print("Table(s) created successfully if not exists!")
-
-        cursor.close()
-        conn.close()
-        print("Cursor and connection closed successfully!")
-    except Exception as error:
-        print(f"Database operation failed: {error}")
 
 def create_supabase_client():
     sb_url = os.environ.get("SUPABASE_URL")
