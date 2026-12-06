@@ -41,7 +41,7 @@ try:
 
         # SECTOR
         sector = "Unknown"
-        if (constants.AI_TECH.__contains__(category)):
+        if (constants.SECTOR_AI_TECH.__contains__(category)):
             sector = "AI_TECH"
 
         # ADD STOCK

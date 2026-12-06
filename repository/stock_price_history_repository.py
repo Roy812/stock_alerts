@@ -12,12 +12,12 @@ def create_supabase_client():
     print("Supabase client created successfully!")
     return sb_client
 
-# TODO: Add params between price and volume: high: float, low: float,
+# TODO: Add params between price and volume: open / high / low.
 def add_stock_price_history(ticker: str, price: float, volume: int):
     if not ticker or not price:
         raise ValueError("Incomplete data")
 
-    # TODO: Adds values high / low to data
+    # TODO: Add values open / high / low to data.
     data = {
         "ticker": ticker,
         "price": price,

@@ -27,9 +27,10 @@ def create_supabase_db():
         #     ");"
         # )
 
-        # TODO: Add colums: high NUMERIC(10, 2) / low NUMERIC(10, 2)
+        # TODO: Add colums: open / high / low to stock_price_history table.
         # cursor.execute("""
         #         ALTER TABLE stock_price_history
+        #         ADD COLUMN open NUMERIC(10, 2),
         #         ADD COLUMN high NUMERIC(10, 2),
         #         ADD COLUMN low NUMERIC(10, 2);
         # """)
@@ -59,8 +60,6 @@ def create_supabase_db():
         #     ");"
         # )
 
-        # TODO: ADD NEW TABLES: sector / stock_category / company_news
-
         # cursor.execute(
         #             "CREATE TABLE IF NOT EXISTS sector (" \
         #             "sector_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, " \
@@ -75,6 +74,8 @@ def create_supabase_db():
         #             sector_id BIGINT NOT NULL REFERENCES sector(sector_id)
         #         );
         # """)
+
+        # TODO: ADD NEW TABLES: company_news / sector_news
 
         # cursor.execute(
         #     "CREATE TABLE IF NOT EXISTS company_news ("

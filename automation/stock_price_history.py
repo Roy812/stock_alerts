@@ -13,7 +13,7 @@ from repository import stock_repository, stock_price_history_repository
 import finnhub
 import requests
 
-# TODO: Refactor this method to get values "high" and "low" aswell from Tiingo
+# TODO: Refactor this method to get values open / high / low from Tiingo.
 def get_daily_volume(ticker: str, date: str):
     api_key = os.environ.get("TIINGO_API_KEY")
     if not api_key:
@@ -81,7 +81,7 @@ try:
         # TIINGO API call to get the daily close price and volume for the stock
         volume = get_daily_volume(ticker, date.today().strftime("%Y-%m-%d"))
 
-        # TODO: Add high / low params
+        # TODO: Add open / high / low params
         stock_price_history_repository.add_stock_price_history(ticker, close_price, volume)
         print(f"Added price history for {ticker}: price: {close_price} volume: {volume}")
 
