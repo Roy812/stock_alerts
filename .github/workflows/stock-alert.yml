@@ -29,5 +29,6 @@ jobs:
                 ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
                 SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
                 SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+                PRE_MARKET_MODE: ${{ secrets.PRE_MARKET_MODE }}
               run: |
                 python -m ntfy.ntfy
