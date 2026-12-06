@@ -25,44 +25,44 @@ def premarket_ntfy() -> None:
             "APCA-API-SECRET-KEY": os.environ.get("ALPACA_SECRET_KEY"),
         }
 
-        for stock in stock_repository.get_all_stocks():
-            ticker = stock["ticker"]
-            try:
-                response = requests.get(
-                    "https://data.alpaca.markets/v2/stocks/bars",
-                    params={
-                        "symbols": ticker,
-                        "timeframe": "30min",
-                        "limit": 1000,
-                        "adjustment": "raw",
-                        "feed": "sip",
-                        "sort": "asc",
-                    },
-                    headers=headers,
-                    timeout=15,
-                )
-                response.raise_for_status()
-                payload = response.json()
-            except requests.RequestException as error:
-                print(f"Alpaca request failed for {ticker}: {error}")
-                continue
+        # for stock in stock_repository.get_all_stocks():
+        #     ticker = stock["ticker"]
+        #     try:
+        #         response = requests.get(
+        #             "https://data.alpaca.markets/v2/stocks/bars",
+        #             params={
+        #                 "symbols": ticker,
+        #                 "timeframe": "30min",
+        #                 "limit": 1000,
+        #                 "adjustment": "raw",
+        #                 "feed": "sip",
+        #                 "sort": "asc",
+        #             },
+        #             headers=headers,
+        #             timeout=15,
+        #         )
+        #         response.raise_for_status()
+        #         payload = response.json()
+        #     except requests.RequestException as error:
+        #         print(f"Alpaca request failed for {ticker}: {error}")
+        #         continue
 
-            bars = payload.get("bars") or {}
-            stock_bars = bars.get(ticker) or []
+        #     bars = payload.get("bars") or {}
+        #     stock_bars = bars.get(ticker) or []
 
-            if stock_bars:
-                stock_data = stock_bars[-1]
-                print(ticker, stock_data.get("c"), "on", stock_data.get("t"))
-                requests.post(
-                    "https://ntfy.sh/stock_alerts",
-                    data=f"{ticker}: {stock_data.get('c')} on "
-                    f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-                )
-            else:
-                print(
-                    f"No stock data available for {ticker} on {today} "
-                    "at the requested time"
-                )
+        #     if stock_bars:
+        #         stock_data = stock_bars[-1]
+        #         print(ticker, stock_data.get("c"), "on", stock_data.get("t"))
+        #         requests.post(
+        #             "https://ntfy.sh/stock_alerts",
+        #             data=f"{ticker}: {stock_data.get('c')} on "
+        #             f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        #         )
+        #     else:
+        #         print(
+        #             f"No stock data available for {ticker} on {today} "
+        #             "at the requested time"
+        #         )
 
 
 if __name__ == "__main__":
