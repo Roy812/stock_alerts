@@ -65,6 +65,57 @@ def premarket_ntfy() -> None:
         #         )
 
 
+
+def get_latest_rsi_for_stocks() -> dict[str, float]:
+    stocks = stock_repository.get_all_stocks()
+    tickers = [stock["ticker"] for stock in stocks]
+    if not tickers:
+        return {}
+
+    url = "https://api.twelvedata.com/rsi"
+    params = {
+        "symbol": ",".join(tickers),
+        "interval": "1day",
+        "time_period": 14,
+        "outputsize": 1,
+        "apikey": os.environ.get("TWELVE_DATA_API_KEY"),
+    }
+
+    response = requests.get(url, params=params, timeout=15)
+    response.raise_for_status()
+    response_data = response.json()
+
+    if response_data.get("status") == "error":
+        raise RuntimeError(
+            f"Twelve Data RSI request failed: {response_data.get('message', response_data)}"
+        )
+
+    rsi_by_ticker: dict[str, float] = {}
+    for ticker in tickers:
+        ticker_data = response_data.get(ticker)
+        if not isinstance(ticker_data, dict) or ticker_data.get("status") != "ok":
+            raise RuntimeError(
+                f"Twelve Data did not return RSI for {ticker}: {ticker_data}"
+            )
+
+        values = ticker_data.get("values")
+        if not values:
+            raise RuntimeError(f"Twelve Data returned no RSI values for {ticker}")
+        rsi_by_ticker[ticker] = float(values[0]["rsi"])
+
+    return rsi_by_ticker
+
+
 if __name__ == "__main__":
     # if os.environ.get("PRE_MARKET_MODE") == "ON":
-    premarket_ntfy()
+    # premarket_ntfy()
+
+    ticker_alerts = []
+    for ticker, rsi in get_latest_rsi_for_stocks().items():
+        print(f"{ticker}: {rsi}")
+        if rsi < 30:
+            ticker_alerts.append((ticker, rsi))
+
+    print(f"Ticker alerts: {ticker_alerts}")
+    requests.post("https://ntfy.sh/stock_alerts", data=f"Ticker alerts RSI: {ticker_alerts}")
+    

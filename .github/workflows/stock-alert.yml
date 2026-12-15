@@ -2,8 +2,8 @@ name: Stock Alert
 
 on: 
   workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * 1-5' # Tuesday through Friday at 2:00 AM UTC
+  # schedule:
+    # - cron: '0 2 * * 1-5' # Tuesday through Friday at 2:00 AM UTC
 
 jobs:
     run-stock-alert:
@@ -26,8 +26,9 @@ jobs:
               env:
                 ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
                 ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+                PRE_MARKET_MODE: ${{ secrets.PRE_MARKET_MODE }}
                 SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
                 SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-                PRE_MARKET_MODE: ${{ secrets.PRE_MARKET_MODE }}
+                TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
               run: |
                 python -m ntfy.ntfy
