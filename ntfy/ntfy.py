@@ -75,7 +75,7 @@ def get_latest_rsi_for_stocks() -> dict[str, float]:
     url = "https://api.twelvedata.com/rsi"
     params = {
         "symbol": ",".join(tickers),
-        "interval": "1day",
+        "interval": "1day" if datetime.now().time() >= time(22, 00) else "4h",
         "time_period": 14,
         "outputsize": 1,
         "apikey": os.environ.get("TWELVE_DATA_API_KEY"),
@@ -109,6 +109,7 @@ def get_latest_rsi_for_stocks() -> dict[str, float]:
 if __name__ == "__main__":
     # if os.environ.get("PRE_MARKET_MODE") == "ON":
     # premarket_ntfy()
+    requests.post("https://ntfy.sh/stock_alerts", data=f"Test run on {datetime.now().time()}")
 
     ticker_alerts = []
     for ticker, rsi in get_latest_rsi_for_stocks().items():
